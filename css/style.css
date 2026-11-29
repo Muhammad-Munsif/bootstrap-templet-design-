@@ -1,8 +1,25 @@
-/* Base tweaks */
-html { scroll-behavior: smooth; }
-body { transition: background-color .3s ease, color .3s ease; }
+/* ==========================================================================
+   Nexus — Custom CSS
+   Everything that Tailwind can't do cleanly with utilities alone lives here.
+   ========================================================================== */
 
-/* Nav link with animated underline */
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular figures for the animated counters */
+.stat-number {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Desktop nav links ---------- */
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -12,9 +29,13 @@ body { transition: background-color .3s ease, color .3s ease; }
   font-size: 0.925rem;
   font-weight: 500;
   color: rgb(51 65 85);
-  transition: color .2s ease, background-color .2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
-.dark .nav-link { color: rgb(203 213 225); }
+
+.dark .nav-link {
+  color: rgb(203 213 225);
+}
+
 .nav-link::after {
   content: "";
   position: absolute;
@@ -26,13 +47,27 @@ body { transition: background-color .3s ease, color .3s ease; }
   background: linear-gradient(to right, #4361ee, #f72585);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .3s ease;
+  transition: transform 0.3s ease;
 }
-.nav-link:hover, .nav-link:focus-visible { color: #4361ee; }
-.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-.nav-link.active { color: #4361ee; }
-.dark .nav-link:hover, .dark .nav-link.active { color: #818cf8; }
 
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+  color: #4361ee;
+}
+
+.dark .nav-link:hover,
+.dark .nav-link:focus-visible,
+.dark .nav-link.active {
+  color: #818cf8;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Mobile nav links ---------- */
 .mobile-link {
   display: block;
   border-radius: 0.75rem;
@@ -40,19 +75,26 @@ body { transition: background-color .3s ease, color .3s ease; }
   font-size: 0.95rem;
   font-weight: 500;
   color: rgb(51 65 85);
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.dark .mobile-link { color: rgb(203 213 225); }
-.mobile-link:hover, .mobile-link.active {
+
+.dark .mobile-link {
+  color: rgb(203 213 225);
+}
+
+.mobile-link:hover,
+.mobile-link.active {
   background-color: rgb(241 245 249);
   color: #4361ee;
 }
-.dark .mobile-link:hover, .dark .mobile-link.active {
+
+.dark .mobile-link:hover,
+.dark .mobile-link.active {
   background-color: rgb(30 41 59);
   color: #818cf8;
 }
 
-/* Section title with gradient underline */
+/* ---------- Section title with gradient underline ---------- */
 .section-title {
   position: relative;
   display: inline-block;
@@ -61,7 +103,11 @@ body { transition: background-color .3s ease, color .3s ease; }
   letter-spacing: -0.02em;
   color: rgb(15 23 42);
 }
-.dark .section-title { color: white; }
+
+.dark .section-title {
+  color: white;
+}
+
 .section-title::after {
   content: "";
   position: absolute;
@@ -74,7 +120,7 @@ body { transition: background-color .3s ease, color .3s ease; }
   background: linear-gradient(to right, #4361ee, #f72585);
 }
 
-/* Card (services) */
+/* ---------- Service cards ---------- */
 .card {
   position: relative;
   display: flex;
@@ -85,31 +131,40 @@ body { transition: background-color .3s ease, color .3s ease; }
   border: 1px solid rgb(226 232 240);
   background-color: white;
   box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
   overflow: hidden;
   isolation: isolate;
 }
+
 .dark .card {
   border-color: rgb(30 41 59);
   background-color: rgb(15 23 42);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
 }
+
 .card::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
   opacity: 0;
-  transition: opacity .35s ease;
+  transition: opacity 0.35s ease;
   z-index: -1;
 }
-.card:hover::before { opacity: 0.05; }
+
+.card:hover::before {
+  opacity: 0.05;
+}
+
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.25);
   border-color: rgb(199 210 254);
 }
-.dark .card:hover { border-color: rgb(55 65 81); }
+
+.dark .card:hover {
+  border-color: rgb(55 65 81);
+}
 
 .card-icon {
   display: inline-flex;
@@ -122,11 +177,12 @@ body { transition: background-color .3s ease, color .3s ease; }
   color: white;
   font-size: 1.35rem;
   box-shadow: 0 10px 20px -8px rgba(67, 97, 238, 0.5);
-  transition: transform .35s ease, box-shadow .35s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
+
 .card:hover .card-icon {
   transform: scale(1.08) rotate(6deg);
-  box-shadow: 0 14px 28px -8px rgba(67, 97, 238, 0.6);
+  box-shadow: 0 14px 28px -8px rgba(67, 97, 238, 0.65);
 }
 
 .card-title {
@@ -135,7 +191,10 @@ body { transition: background-color .3s ease, color .3s ease; }
   font-weight: 700;
   color: rgb(15 23 42);
 }
-.dark .card-title { color: white; }
+
+.dark .card-title {
+  color: white;
+}
 
 .card-text {
   margin-top: 0.75rem;
@@ -144,7 +203,10 @@ body { transition: background-color .3s ease, color .3s ease; }
   color: rgb(71 85 105);
   flex: 1;
 }
-.dark .card-text { color: rgb(148 163 184); }
+
+.dark .card-text {
+  color: rgb(148 163 184);
+}
 
 .card-link {
   display: inline-flex;
@@ -155,15 +217,30 @@ body { transition: background-color .3s ease, color .3s ease; }
   font-weight: 600;
   color: #4361ee;
   text-decoration: none;
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
-.dark .card-link { color: #818cf8; }
-.card-link i { transition: transform .25s ease; }
-.card-link:hover i { transform: translateX(4px); }
-.card-link:hover { color: #3548c4; }
-.dark .card-link:hover { color: #a5b4fc; }
 
-/* Social buttons */
+.dark .card-link {
+  color: #818cf8;
+}
+
+.card-link i {
+  transition: transform 0.25s ease;
+}
+
+.card-link:hover {
+  color: #3548c4;
+}
+
+.dark .card-link:hover {
+  color: #a5b4fc;
+}
+
+.card-link:hover i {
+  transform: translateX(4px);
+}
+
+/* ---------- Footer ---------- */
 .social-btn {
   display: inline-flex;
   align-items: center;
@@ -171,10 +248,11 @@ body { transition: background-color .3s ease, color .3s ease; }
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 9999px;
-  background-color: rgba(255,255,255,0.06);
+  background-color: rgba(255, 255, 255, 0.06);
   color: rgb(203 213 225);
-  transition: transform .25s ease, background-color .25s ease, color .25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
+
 .social-btn:hover {
   background-color: #4361ee;
   color: white;
@@ -184,11 +262,12 @@ body { transition: background-color .3s ease, color .3s ease; }
 .footer-heading {
   position: relative;
   display: inline-block;
+  padding-bottom: 0.6rem;
   font-size: 1rem;
   font-weight: 600;
   color: white;
-  padding-bottom: 0.6rem;
 }
+
 .footer-heading::after {
   content: "";
   position: absolute;
@@ -205,72 +284,97 @@ body { transition: background-color .3s ease, color .3s ease; }
   align-items: center;
   gap: 0.6rem;
   color: rgb(148 163 184);
-  transition: color .2s ease, transform .2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
-.footer-link i { font-size: 0.65rem; color: #818cf8; transition: transform .2s ease; }
-.footer-link:hover { color: white; }
-.footer-link:hover i { transform: translateX(2px); }
+
+.footer-link i {
+  font-size: 0.65rem;
+  color: #818cf8;
+  transition: transform 0.2s ease;
+}
+
+.footer-link:hover {
+  color: white;
+}
+
+.footer-link:hover i {
+  transform: translateX(2px);
+}
 
 .footer-link-plain {
   color: rgb(148 163 184);
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
-.footer-link-plain:hover { color: white; }
 
-/* Fade-in reveal */
+.footer-link-plain:hover {
+  color: white;
+}
+
+/* ---------- Scroll reveal ---------- */
 .fade-in {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity .7s ease, transform .7s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
   will-change: opacity, transform;
 }
+
 .fade-in.visible {
   opacity: 1;
   transform: none;
 }
-.reveal-delay-1 { transition-delay: .1s; }
-.reveal-delay-2 { transition-delay: .2s; }
-.reveal-delay-3 { transition-delay: .3s; }
 
-/* Header scrolled state */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ---------- Header scrolled state ---------- */
 #siteHeader {
-  transition: box-shadow .3s ease, background-color .3s ease, border-color .3s ease;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
+
 #siteHeader.scrolled {
   border-color: rgb(226 232 240);
   box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
 }
+
 .dark #siteHeader.scrolled {
   border-color: rgb(30 41 59);
   box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* Back to top */
+/* ---------- Back to top ---------- */
 #backToTop {
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
-  transition: opacity .3s ease, visibility .3s ease, transform .3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
+
 #backToTop.is-visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-/* Stat numbers - tabular */
-.stat-number {
-  font-variant-numeric: tabular-nums;
-  display: inline-block;
-}
-
-/* Reduced motion */
+/* ---------- Accessibility: reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .fade-in { opacity: 1; transform: none; }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  #backToTop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
 }
