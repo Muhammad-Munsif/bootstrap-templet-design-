@@ -29,7 +29,7 @@
     }
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#4361ee');
     if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) { }
     }
   }
 
@@ -43,7 +43,7 @@
 
   osDark.addEventListener('change', function (e) {
     let stored = null;
-    try { stored = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    try { stored = localStorage.getItem(STORAGE_KEY); } catch (_) { }
     if (!stored) applyTheme(e.matches ? 'dark' : 'light', false);
   });
 
@@ -252,7 +252,7 @@
       body: JSON.stringify(payload)
     });
     let data = null;
-    try { data = await res.json(); } catch (_) {}
+    try { data = await res.json(); } catch (_) { }
     if (!res.ok) {
       const msg = (data && data.message) || 'Request failed. Please try again.';
       throw new Error(msg);
