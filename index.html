@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus | Modern Digital Agency</title>
+  <meta name="description" content="Nexus is a digital agency building fast, accessible websites and product experiences that help businesses grow." />
+  <meta name="theme-color" content="#4361ee" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('nexus-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind (Play CDN — swap for a compiled build in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#5b74f0', 600: '#4361ee', 700: '#3548c4',
+              800: '#2b3a9e', 900: '#24307f'
+            },
+            secondary: {
+              50: '#faf5ff', 100: '#f3e8ff', 300: '#c084fc', 400: '#a855f7',
+              500: '#7209b7', 600: '#5c0795', 700: '#470473'
+            },
+            accent: {
+              50: '#fff0f6', 100: '#ffe0ed', 300: '#ff9cc4', 400: '#ff5fa2',
+              500: '#f72585', 600: '#d81a70', 700: '#b31358'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(15, 23, 42, 0.15)',
+            lift: '0 24px 48px -20px rgba(15, 23, 42, 0.28)'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            floatSlow: {
+              '0%,100%': { transform: 'translate(0,0) rotate(0deg)' },
+              '33%': { transform: 'translate(24px,18px) rotate(120deg)' },
+              '66%': { transform: 'translate(-18px,26px) rotate(240deg)' }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            'float-slow': 'floatSlow 22s linear infinite'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <noscript>
+    <style>
+      .fade-in { opacity: 1 !important; transform: none !important; }
+      #backToTop { opacity: 1 !important; visibility: visible !important; }
+    </style>
+  </noscript>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-700 antialiased selection:bg-brand-600 selection:text-white dark:bg-slate-950 dark:text-slate-300">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header id="siteHeader" class="sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-md dark:bg-slate-950/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+
+        <a href="#home" class="group flex items-center gap-2 text-xl font-extrabold tracking-tight text-brand-600 dark:text-brand-400">
+          <i class="fa-solid fa-cube text-lg transition-transform duration-300 group-hover:rotate-12" aria-hidden="true"></i>
+          <span>Nexus</span>
+        </a>
+
+        <nav class="hidden lg:block" aria-label="Primary">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="#home" data-nav-link>Home</a></li>
+            <li><a class="nav-link" href="#services" data-nav-link>Services</a></li>
+            <li><a class="nav-link" href="#work" data-nav-link>Work</a></li>
+            <li><a class="nav-link" href="#about" data-nav-link>About</a></li>
+            <li><a class="nav-link" href="#blog" data-nav-link>Blog</a></li>
+            <li><a class="nav-link" href="#contact" data-nav-link>Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <button id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+            class="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:rotate-12 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+
+          <a href="#contact" class="hidden items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:inline-flex">
+            Start a Project <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+
+          <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"
+            class="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white lg:hidden dark:border-slate-800 dark:bg-slate-950">
+      <nav class="mx-auto max-w-7xl px-4 py-4 sm:px-6" aria-label="Mobile">
+        <ul class="flex flex-col gap-1">
+          <li><a class="mobile-link" href="#home" data-nav-link>Home</a></li>
+          <li><a class="mobile-link" href="#services" data-nav-link>Services</a></li>
+          <li><a class="mobile-link" href="#work" data-nav-link>Work</a></li>
+          <li><a class="mobile-link" href="#about" data-nav-link>About</a></li>
+          <li><a class="mobile-link" href="#blog" data-nav-link>Blog</a></li>
+          <li><a class="mobile-link" href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section id="home" class="relative isolate overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-secondary-600 text-white">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute left-[5%] top-[14%] h-24 w-24 animate-float-slow rounded-full bg-accent-500/40 blur-2xl"></div>
+        <div class="absolute bottom-[8%] right-[6%] h-44 w-44 animate-float-slow rounded-full bg-brand-300/25 blur-3xl [animation-delay:-7s]"></div>
+        <div class="absolute right-[18%] top-[26%] h-20 w-20 animate-float-slow rounded-full bg-white/25 blur-xl [animation-delay:-13s]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.20),transparent_55%)]"></div>
+      </div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
+        <div class="fade-in max-w-xl">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ring-1 ring-inset ring-white/25">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-300 opacity-75"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-400"></span>
+            </span>
+            Now booking Q1 projects
+          </span>
+
+          <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            Transform your
+            <span class="bg-gradient-to-r from-white via-white to-accent-300 bg-clip-text text-transparent">digital presence</span>
+            into measurable growth.
+          </h1>
+
+          <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
+            We design and build fast, accessible websites and product experiences — then
+            help you measure, learn, and grow.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#contact"
+              class="btn-primary">
+              Start a Project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#work"
+              class="btn-ghost">
+              See Our Work
+            </a>
+          </div>
+
+          <div class="mt-10 flex items-center gap-4 text-sm text-white/75">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-white/40" />
+              <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-white/40" />
+              <img src="https://randomuser.me/api/portraits/women/24.jpg" alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-white/40" />
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-xs font-semibold ring-2 ring-white/40">+</span>
+            </div>
+            <span>Trusted by 250+ founders and teams</span>
+          </div>
+        </div>
+
+        <div class="fade-in reveal-delay-1 relative">
+          <div class="animate-float">
+            <div class="relative overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
+              <img
+                src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                alt="Designers reviewing a website layout on a large screen"
+                width="1000" height="700" loading="eager" decoding="async"
+                class="w-full" />
+            </div>
+
+            <!-- floating stat card -->
+            <div class="absolute -bottom-6 -left-4 hidden rounded-2xl border border-white/30 bg-white/95 p-4 shadow-2xl backdrop-blur sm:block">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-secondary-500 text-white">
+                  <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-slate-500">Conversion lift</p>
+                  <p class="text-lg font-bold text-slate-900">+40%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STATS ============================== -->
+    <section class="relative z-10 mx-auto -mt-14 max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Company statistics">
+      <div class="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-soft backdrop-blur-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900/80">
+        <div class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+
+          <div class="fade-in text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-secondary-500 text-2xl text-white shadow-lg shadow-brand-600/25">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+            </div>
+            <p class="mt-4 text-3xl font-extrabold text-brand-600 sm:text-4xl dark:text-brand-400">
+              <span class="stat-number" data-count="250">0</span>+
+            </p>
+            <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Happy Clients</p>
+          </div>
+
+          <div class="fade-in reveal-delay-1 text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-secondary-500 text-2xl text-white shadow-lg shadow-brand-600/25">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            </div>
+            <p class="mt-4 text-3xl font-extrabold text-brand-600 sm:text-4xl dark:text-brand-400">
+              <span class="stat-number" data-count="180">0</span>+
+            </p>
+            <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Projects Completed</p>
+          </div>
+
+          <div class="fade-in reveal-delay-2 text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-secondary-500 text-2xl text-white shadow-lg shadow-brand-600/25">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </div>
+            <p class="mt-4 text-3xl font-extrabold text-brand-600 sm:text-4xl dark:text-brand-400">
+              <span class="stat-number" data-count="32">0</span>
+            </p>
+            <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Awards Won</p>
+          </div>
+
+          <div class="fade-in reveal-delay-3 text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-secondary-500 text-2xl text-white shadow-lg shadow-brand-600/25">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+            </div>
+            <p class="mt-4 text-3xl font-extrabold text-brand-600 sm:text-4xl dark:text-brand-400">
+              <span class="stat-number" data-count="1500">0</span>+
+            </p>
+            <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Hours of Support</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TRUSTED BY ============================== -->
+    <section class="py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+          Trusted by teams at
+        </p>
+        <div class="mt-6 grid grid-cols-2 items-center gap-6 text-center text-slate-400 sm:grid-cols-3 lg:grid-cols-6 dark:text-slate-500">
+          <span class="text-xl font-bold tracking-tight">Northwind</span>
+          <span class="text-xl font-bold tracking-tight">Acme Co.</span>
+          <span class="text-xl font-bold tracking-tight">Lumen</span>
+          <span class="text-xl font-bold tracking-tight">Vertex</span>
+          <span class="text-xl font-bold tracking-tight">Orbit</span>
+          <span class="text-xl font-bold tracking-tight">Kite</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SERVICES ============================== -->
+    <section id="services" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Services</p>
+          <h2 class="section-title">What we do best</h2>
+          <p class="mt-5 text-base text-slate-600 sm:text-lg dark:text-slate-400">
+            A focused range of services designed to help ambitious teams ship faster and grow with confidence.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="card fade-in">
+            <div class="card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3 class="card-title">Web Development</h3>
+            <p class="card-text">Custom websites and web applications built with modern, maintainable technology for performance and longevity.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card fade-in reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i></div>
+            <h3 class="card-title">UI/UX Design</h3>
+            <p class="card-text">User-centred design that balances business goals with clear, intuitive, accessible experiences.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card fade-in reveal-delay-2">
+            <div class="card-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+            <h3 class="card-title">Digital Marketing</h3>
+            <p class="card-text">Data-driven strategies that grow qualified traffic, increase conversion, and compound over time.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card fade-in">
+            <div class="card-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+            <h3 class="card-title">E-commerce</h3>
+            <p class="card-text">Full store builds with secure checkout, integrated payments, and inventory tooling you can trust.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card fade-in reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+            <h3 class="card-title">App Development</h3>
+            <p class="card-text">Native and cross-platform mobile apps designed for smooth interaction on iOS and Android.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card fade-in reveal-delay-2">
+            <div class="card-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
+            <h3 class="card-title">Cloud Solutions</h3>
+            <p class="card-text">Scalable infrastructure and deployment pipelines that grow with your product and team.</p>
+            <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section id="about" class="bg-white py-20 sm:py-24 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">A modern agency with a practical mindset</h2>
+          <p class="mt-5 text-base text-slate-600 sm:text-lg dark:text-slate-400">
+            We combine strong design with clean, maintainable code — and a process that stays transparent from kickoff to launch.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-center gap-12 lg:grid-cols-2">
+          <div class="fade-in">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">98%</p>
+                <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Client satisfaction</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">7y</p>
+                <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Average team experience</p>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <i class="fa-solid fa-bolt mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Performance-first</p>
+                  <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Fast load, smooth interactions, solid UX.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <i class="fa-solid fa-shield-halved mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Best practices</p>
+                  <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Accessible, responsive, and reliable.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in reveal-delay-1">
+            <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-600/10 via-transparent to-accent-500/10 p-8 shadow-soft sm:p-10 dark:border-slate-800">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">What you get</h3>
+              <ul class="mt-5 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Clear communication and predictable delivery</li>
+                <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Design systems that scale with your product</li>
+                <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i> SEO-ready, mobile-first implementation</li>
+                <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Post-launch support when you need it</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TESTIMONIALS ============================== -->
+    <section id="work" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Testimonials</p>
+          <h2 class="section-title">What our clients say</h2>
+          <p class="mt-5 text-base text-slate-600 sm:text-lg dark:text-slate-400">
+            Real results from teams we've partnered with.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-2">
+          <figure class="fade-in relative rounded-3xl border border-slate-200 bg-white p-8 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex gap-0.5 text-accent-500" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+            </div>
+            <blockquote class="mt-5 text-base italic leading-relaxed text-slate-700 dark:text-slate-300">
+              "Working with Nexus transformed our online presence. Their team delivered a website
+              that not only looks amazing but also performs exceptionally well. Our conversion
+              rates have increased by 40% since launch."
+            </blockquote>
+            <figcaption class="mt-7 flex items-center gap-4">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" width="56" height="56" loading="lazy"
+                class="h-14 w-14 rounded-full object-cover ring-2 ring-brand-600 ring-offset-2 ring-offset-white dark:ring-offset-slate-900" />
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Sarah Johnson</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">CEO, TechSolutions</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fade-in reveal-delay-1 relative rounded-3xl border border-slate-200 bg-white p-8 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex gap-0.5 text-accent-500" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+            </div>
+            <blockquote class="mt-5 text-base italic leading-relaxed text-slate-700 dark:text-slate-300">
+              "The digital marketing strategy developed by Nexus has significantly increased our
+              brand visibility and customer engagement. They truly understand how to connect
+              businesses with their target audience."
+            </blockquote>
+            <figcaption class="mt-7 flex items-center gap-4">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" width="56" height="56" loading="lazy"
+                class="h-14 w-14 rounded-full object-cover ring-2 ring-brand-600 ring-offset-2 ring-offset-white dark:ring-offset-slate-900" />
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Michael Chen</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Marketing Director, InnovateCo</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BLOG ============================== -->
+    <section id="blog" class="bg-white py-20 sm:py-24 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Insights</p>
+          <h2 class="section-title">Latest from our blog</h2>
+          <p class="mt-5 text-base text-slate-600 sm:text-lg dark:text-slate-400">
+            Practical thinking on design, engineering, and growth.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="fade-in group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift dark:border-slate-800 dark:bg-slate-900">
+            <div class="relative h-52 overflow-hidden">
+              <span class="absolute left-4 top-4 z-10 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white">Design</span>
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                alt="Dashboard with web design analytics" width="700" height="420" loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-7">
+              <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> September 15, 2024
+              </p>
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                <a href="#" class="transition hover:text-brand-600 dark:hover:text-brand-400">Top Web Design Trends for 2024</a>
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                The design patterns shaping the next generation of digital products.
+              </p>
+              <a href="#" class="card-link mt-5">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="fade-in reveal-delay-1 group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift dark:border-slate-800 dark:bg-slate-900">
+            <div class="relative h-52 overflow-hidden">
+              <span class="absolute left-4 top-4 z-10 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white">Marketing</span>
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                alt="Marketing team collaborating" width="700" height="420" loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-7">
+              <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> September 8, 2024
+              </p>
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                <a href="#" class="transition hover:text-brand-600 dark:hover:text-brand-400">SEO Strategies That Actually Work in 2024</a>
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                What to prioritise when you want durable organic growth.
+              </p>
+              <a href="#" class="card-link mt-5">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="fade-in reveal-delay-2 group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift dark:border-slate-800 dark:bg-slate-900">
+            <div class="relative h-52 overflow-hidden">
+              <span class="absolute left-4 top-4 z-10 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white">Technology</span>
+              <img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                alt="Mobile application interface" width="700" height="420" loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-7">
+              <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> August 30, 2024
+              </p>
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                <a href="#" class="transition hover:text-brand-600 dark:hover:text-brand-400">The Future of Mobile App Development</a>
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                How cross-platform frameworks are reshaping delivery timelines.
+              </p>
+              <a href="#" class="card-link mt-5">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-5">
+
+          <!-- Intro -->
+          <div class="fade-in lg:col-span-2">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title">Let's build something great</h2>
+            <p class="mt-5 text-base text-slate-600 dark:text-slate-400">
+              Tell us about your project. We typically respond within one business day.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <a href="mailto:hello@nexus.agency" class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Email us</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">hello@nexus.agency</p>
+                </div>
+              </a>
+
+              <a href="tel:+15551234567" class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Call us</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">+1 (555) 123-4567</p>
+                </div>
+              </a>
+
+              <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Visit us</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">123 Business Ave, Suite 100</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="fade-in reveal-delay-1 lg:col-span-3">
+            <form id="contactForm" novalidate
+              class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="contactName" class="form-label">Full name</label>
+                  <input id="contactName" name="name" type="text" autocomplete="name" required
+                    class="form-input" placeholder="Jane Doe" />
+                </div>
+                <div>
+                  <label for="contactEmail" class="form-label">Email</label>
+                  <input id="contactEmail" name="email" type="email" autocomplete="email" required
+                    class="form-input" placeholder="jane@company.com" />
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="contactSubject" class="form-label">Subject <span class="font-normal text-slate-400">(optional)</span></label>
+                <input id="contactSubject" name="subject" type="text"
+                  class="form-input" placeholder="Website redesign" />
+              </div>
+
+              <div class="mt-5">
+                <label for="contactMessage" class="form-label">Message</label>
+                <textarea id="contactMessage" name="message" rows="5" required minlength="10"
+                  class="form-input resize-y" placeholder="Tell us about your project, timeline, and goals…"></textarea>
+              </div>
+
+              <div class="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  <i class="fa-solid fa-lock mr-1" aria-hidden="true"></i>
+                  Your details are stored securely and never shared.
+                </p>
+                <button type="submit" id="contactSubmit"
+                  class="btn-primary w-full sm:w-auto">
+                  <span class="btn-label">Send Message</span>
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <p id="contactStatus" role="status" aria-live="polite" class="mt-4 min-h-[1.25rem] text-sm font-medium"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== NEWSLETTER ============================== -->
+    <section class="px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8" aria-labelledby="newsletterTitle">
+      <div class="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-secondary-600 px-6 py-14 text-center text-white shadow-lift sm:px-12">
+        <h2 id="newsletterTitle" class="text-3xl font-bold sm:text-4xl">Stay in the loop</h2>
+        <p class="mx-auto mt-4 max-w-xl text-white/85">
+          Occasional notes on design, engineering, and growth — no spam.
+        </p>
+
+        <form id="newsletterForm" class="mx-auto mt-8 max-w-lg" novalidate>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input id="newsletterEmail" name="email" type="email" autocomplete="email" required
+              placeholder="you@company.com"
+              class="w-full rounded-full border-0 bg-white/95 px-6 py-3.5 text-sm text-slate-900 placeholder:text-slate-500 shadow-lg focus:outline-none focus:ring-4 focus:ring-white/40" />
+            <button type="submit" id="newsletterSubmit"
+              class="shrink-0 rounded-full bg-accent-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-700/30 transition hover:-translate-y-0.5 hover:bg-accent-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <span class="btn-label">Subscribe</span>
+            </button>
+          </div>
+
+          <p id="newsletterStatus" role="status" aria-live="polite" class="mt-3 min-h-[1.25rem] text-sm font-medium"></p>
+          <p class="text-xs text-white/70">By subscribing, you agree to our Privacy Policy.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="relative bg-slate-950 text-slate-400">
+    <div class="h-1 w-full bg-gradient-to-r from-brand-600 via-accent-500 to-secondary-500" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="#home" class="flex items-center gap-2 text-xl font-extrabold text-white">
+            <i class="fa-solid fa-cube text-brand-400" aria-hidden="true"></i> Nexus
+          </a>
+          <p class="mt-4 text-sm leading-relaxed">
+            We are a digital agency focused on creating exceptional experiences that help
+            businesses thrive in the digital age.
+          </p>
+          <div class="mt-6 flex gap-2.5">
+            <a href="#" aria-label="Facebook" class="social-btn"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Twitter" class="social-btn"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Instagram" class="social-btn"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn" class="social-btn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Dribbble" class="social-btn"><i class="fa-brands fa-dribbble" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <nav aria-labelledby="footerQuick">
+          <h4 id="footerQuick" class="footer-heading">Quick Links</h4>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li><a href="#home" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+            <li><a href="#work" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Work</a></li>
+            <li><a href="#about" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> About</a></li>
+            <li><a href="#contact" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footerServices">
+          <h4 id="footerServices" class="footer-heading">Services</h4>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Web Development</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> UI/UX Design</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Digital Marketing</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> E-commerce</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> App Development</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-3"><i class="fa-solid fa-location-dot mt-1 text-brand-400" aria-hidden="true"></i><span>123 Business Ave, Suite 100</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-phone mt-1 text-brand-400" aria-hidden="true"></i><a href="tel:+15551234567" class="footer-link-plain">+1 (555) 123-4567</a></li>
+            <li class="flex gap-3"><i class="fa-solid fa-envelope mt-1 text-brand-400" aria-hidden="true"></i><a href="mailto:hello@nexus.agency" class="footer-link-plain">hello@nexus.agency</a></li>
+            <li class="flex gap-3"><i class="fa-solid fa-clock mt-1 text-brand-400" aria-hidden="true"></i><span>Mon–Fri: 9AM–6PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 border-t border-white/10 pt-8 text-center text-sm">
+        <p>
+          &copy; <span id="year">2024</span> Nexus. All rights reserved. | Designed with
+          <i class="fa-solid fa-heart text-accent-500" aria-hidden="true"></i> by Nexus Team
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-secondary-500 text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:h-14 sm:w-14">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
