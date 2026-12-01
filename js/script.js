@@ -1,4 +1,4 @@
-<script>
+
     /* ==========================================================================
        Nexus — app behaviour
        NOTE: DEMO_MODE simulates form submissions. Set to false and configure
@@ -429,4 +429,4 @@
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     })();
-  </script>
+  
