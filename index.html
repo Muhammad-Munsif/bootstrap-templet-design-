@@ -14,644 +14,644 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-<style>
-  /* ==========================================================================
+  <style>
+    /* ==========================================================================
    Nexus — Custom CSS (used on top of Tailwind utilities)
    ========================================================================== */
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-  text-rendering: optimizeLegibility;
-}
-
-/* Tabular figures for counters */
-.stat-number {
-  display: inline-block;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Eyebrow label above section titles ---------- */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 9999px;
-  background-color: rgb(238 242 255);
-  color: #4361ee;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.dark .eyebrow {
-  background-color: rgba(67, 97, 238, 0.15);
-  color: #a5b4fc;
-}
-
-/* ---------- Section title with gradient underline ---------- */
-.section-title {
-  position: relative;
-  display: inline-block;
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: rgb(15 23 42);
-  line-height: 1.15;
-}
-
-.dark .section-title {
-  color: white;
-}
-
-.section-title::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -0.75rem;
-  transform: translateX(-50%);
-  width: 4rem;
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #4361ee, #f72585);
-}
-
-/* ---------- Buttons ---------- */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.75rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f72585, #d81a70);
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 10px 24px -10px rgba(247, 37, 133, 0.55);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px -12px rgba(247, 37, 133, 0.6);
-}
-
-.btn-primary:hover::after {
-  transform: translateX(100%);
-}
-
-.btn-primary:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.btn-primary:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.75rem;
-  border-radius: 9999px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 600;
-  background: transparent;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-
-.btn-ghost:hover {
-  background: white;
-  color: #3548c4;
-  transform: translateY(-2px);
-}
-
-/* Button loading state */
-.btn-primary.is-loading,
-#newsletterSubmit.is-loading {
-  pointer-events: none;
-  opacity: 0.85;
-}
-
-.btn-primary.is-loading .btn-label::after {
-  content: "";
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.5em;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: white;
-  animation: spin 0.8s linear infinite;
-  vertical-align: -0.1em;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ---------- Form fields ---------- */
-.form-label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgb(51 65 85);
-}
-
-.dark .form-label {
-  color: rgb(203 213 225);
-}
-
-.form-input {
-  display: block;
-  width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(226 232 240);
-  background-color: white;
-  padding: 0.75rem 1rem;
-  font-size: 0.925rem;
-  color: rgb(15 23 42);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.form-input::placeholder {
-  color: rgb(148 163 184);
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: #4361ee;
-  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
-}
-
-.form-input[aria-invalid="true"] {
-  border-color: rgb(244 63 94);
-  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.12);
-}
-
-.dark .form-input {
-  background-color: rgb(15 23 42);
-  border-color: rgb(30 41 59);
-  color: rgb(226 232 240);
-}
-
-.dark .form-input:focus {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
-}
-
-/* ---------- Nav links ---------- */
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 0.85rem;
-  border-radius: 0.5rem;
-  font-size: 0.925rem;
-  font-weight: 500;
-  color: rgb(51 65 85);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.dark .nav-link {
-  color: rgb(203 213 225);
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
-  bottom: 0.25rem;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #4361ee, #f72585);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link.active {
-  color: #4361ee;
-}
-
-.dark .nav-link:hover,
-.dark .nav-link:focus-visible,
-.dark .nav-link.active {
-  color: #818cf8;
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-  transform: scaleX(1);
-}
-
-.mobile-link {
-  display: block;
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: rgb(51 65 85);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.dark .mobile-link {
-  color: rgb(203 213 225);
-}
-
-.mobile-link:hover,
-.mobile-link.active {
-  background-color: rgb(241 245 249);
-  color: #4361ee;
-}
-
-.dark .mobile-link:hover,
-.dark .mobile-link.active {
-  background-color: rgb(30 41 59);
-  color: #818cf8;
-}
-
-/* ---------- Cards ---------- */
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 2rem;
-  border-radius: 1.5rem;
-  border: 1px solid rgb(226 232 240);
-  background-color: white;
-  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.dark .card {
-  border-color: rgb(30 41 59);
-  background-color: rgb(15 23 42);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: -1;
-}
-
-.card:hover::before {
-  opacity: 0.05;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.25);
-  border-color: rgb(199 210 254);
-}
-
-.dark .card:hover {
-  border-color: rgb(55 65 81);
-}
-
-.card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, #4361ee, #7209b7);
-  color: white;
-  font-size: 1.35rem;
-  box-shadow: 0 10px 20px -8px rgba(67, 97, 238, 0.5);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.card:hover .card-icon {
-  transform: scale(1.08) rotate(6deg);
-  box-shadow: 0 14px 28px -8px rgba(67, 97, 238, 0.65);
-}
-
-.card-title {
-  margin-top: 1.5rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: rgb(15 23 42);
-}
-
-.dark .card-title {
-  color: white;
-}
-
-.card-text {
-  margin-top: 0.75rem;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: rgb(71 85 105);
-  flex: 1;
-}
-
-.dark .card-text {
-  color: rgb(148 163 184);
-}
-
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #4361ee;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.dark .card-link {
-  color: #818cf8;
-}
-
-.card-link i {
-  transition: transform 0.25s ease;
-}
-
-.card-link:hover {
-  color: #3548c4;
-}
-
-.dark .card-link:hover {
-  color: #a5b4fc;
-}
-
-.card-link:hover i {
-  transform: translateX(4px);
-}
-
-/* ---------- Footer ---------- */
-.social-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.06);
-  color: rgb(203 213 225);
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-
-.social-btn:hover {
-  background-color: #4361ee;
-  color: white;
-  transform: translateY(-3px);
-}
-
-.footer-heading {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 0.6rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: white;
-}
-
-.footer-heading::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 2.5rem;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #4361ee, #f72585);
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: rgb(148 163 184);
-  transition: color 0.2s ease;
-}
-
-.footer-link i {
-  font-size: 0.65rem;
-  color: #818cf8;
-  transition: transform 0.2s ease;
-}
-
-.footer-link:hover {
-  color: white;
-}
-
-.footer-link:hover i {
-  transform: translateX(2px);
-}
-
-.footer-link-plain {
-  color: rgb(148 163 184);
-  transition: color 0.2s ease;
-}
-
-.footer-link-plain:hover {
-  color: white;
-}
-
-/* ---------- Scroll reveal ---------- */
-.fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-  will-change: opacity, transform;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: none;
-}
-
-.reveal-delay-1 {
-  transition-delay: 0.1s;
-}
-
-.reveal-delay-2 {
-  transition-delay: 0.2s;
-}
-
-.reveal-delay-3 {
-  transition-delay: 0.3s;
-}
-
-/* ---------- Header scrolled state ---------- */
-#siteHeader {
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-#siteHeader.scrolled {
-  border-color: rgb(226 232 240);
-  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
-}
-
-.dark #siteHeader.scrolled {
-  border-color: rgb(30 41 59);
-  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-}
-
-/* ---------- Back to top ---------- */
-#backToTop {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
-}
-
-#backToTop.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-/* ---------- Toasts ---------- */
-.toast-container {
-  position: fixed;
-  top: 5rem;
-  right: 1.25rem;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  pointer-events: none;
-  max-width: 90vw;
-}
-
-.toast {
-  pointer-events: auto;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  min-width: 260px;
-  max-width: 380px;
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  background: white;
-  border: 1px solid rgb(226 232 240);
-  box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.25);
-  font-size: 0.875rem;
-  color: rgb(30 41 59);
-  animation: toastIn 0.28s ease forwards;
-}
-
-.dark .toast {
-  background: rgb(15 23 42);
-  border-color: rgb(30 41 59);
-  color: rgb(226 232 240);
-}
-
-.toast.toast--success {
-  border-color: rgb(134 239 172);
-}
-
-.toast.toast--error {
-  border-color: rgb(252 165 165);
-}
-
-.toast i {
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.toast--success i {
-  color: rgb(22 163 74);
-}
-
-.toast--error i {
-  color: rgb(225 29 72);
-}
-
-.toast--info i {
-  color: #4361ee;
-}
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.toast.is-leaving {
-  animation: toastOut 0.25s ease forwards;
-}
-
-@keyframes toastOut {
-  to {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-}
-
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .fade-in {
-    opacity: 1;
-    transform: none;
-  }
-
-  #backToTop {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-}
-</style>
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Tabular figures for counters */
+    .stat-number {
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- Eyebrow label above section titles ---------- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      background-color: rgb(238 242 255);
+      color: #4361ee;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dark .eyebrow {
+      background-color: rgba(67, 97, 238, 0.15);
+      color: #a5b4fc;
+    }
+
+    /* ---------- Section title with gradient underline ---------- */
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgb(15 23 42);
+      line-height: 1.15;
+    }
+
+    .dark .section-title {
+      color: white;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -0.75rem;
+      transform: translateX(-50%);
+      width: 4rem;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to right, #4361ee, #f72585);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f72585, #d81a70);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px -10px rgba(247, 37, 133, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -12px rgba(247, 37, 133, 0.6);
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: transparent;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: white;
+      color: #3548c4;
+      transform: translateY(-2px);
+    }
+
+    /* Button loading state */
+    .btn-primary.is-loading,
+    #newsletterSubmit.is-loading {
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .btn-primary.is-loading .btn-label::after {
+      content: "";
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      margin-left: 0.5em;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      vertical-align: -0.1em;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------- Form fields ---------- */
+    .form-label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgb(51 65 85);
+    }
+
+    .dark .form-label {
+      color: rgb(203 213 225);
+    }
+
+    .form-input {
+      display: block;
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgb(226 232 240);
+      background-color: white;
+      padding: 0.75rem 1rem;
+      font-size: 0.925rem;
+      color: rgb(15 23 42);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: rgb(148 163 184);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #4361ee;
+      box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+    }
+
+    .form-input[aria-invalid="true"] {
+      border-color: rgb(244 63 94);
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.12);
+    }
+
+    .dark .form-input {
+      background-color: rgb(15 23 42);
+      border-color: rgb(30 41 59);
+      color: rgb(226 232 240);
+    }
+
+    .dark .form-input:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+    }
+
+    /* ---------- Nav links ---------- */
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: rgb(51 65 85);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dark .nav-link {
+      color: rgb(203 213 225);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.25rem;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to right, #4361ee, #f72585);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .nav-link.active {
+      color: #4361ee;
+    }
+
+    .dark .nav-link:hover,
+    .dark .nav-link:focus-visible,
+    .dark .nav-link.active {
+      color: #818cf8;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-link {
+      display: block;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgb(51 65 85);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dark .mobile-link {
+      color: rgb(203 213 225);
+    }
+
+    .mobile-link:hover,
+    .mobile-link.active {
+      background-color: rgb(241 245 249);
+      color: #4361ee;
+    }
+
+    .dark .mobile-link:hover,
+    .dark .mobile-link.active {
+      background-color: rgb(30 41 59);
+      color: #818cf8;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgb(226 232 240);
+      background-color: white;
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .dark .card {
+      border-color: rgb(30 41 59);
+      background-color: rgb(15 23 42);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+
+    .card:hover::before {
+      opacity: 0.05;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.25);
+      border-color: rgb(199 210 254);
+    }
+
+    .dark .card:hover {
+      border-color: rgb(55 65 81);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #4361ee, #7209b7);
+      color: white;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 20px -8px rgba(67, 97, 238, 0.5);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.08) rotate(6deg);
+      box-shadow: 0 14px 28px -8px rgba(67, 97, 238, 0.65);
+    }
+
+    .card-title {
+      margin-top: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: rgb(15 23 42);
+    }
+
+    .dark .card-title {
+      color: white;
+    }
+
+    .card-text {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: rgb(71 85 105);
+      flex: 1;
+    }
+
+    .dark .card-text {
+      color: rgb(148 163 184);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4361ee;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .dark .card-link {
+      color: #818cf8;
+    }
+
+    .card-link i {
+      transition: transform 0.25s ease;
+    }
+
+    .card-link:hover {
+      color: #3548c4;
+    }
+
+    .dark .card-link:hover {
+      color: #a5b4fc;
+    }
+
+    .card-link:hover i {
+      transform: translateX(4px);
+    }
+
+    /* ---------- Footer ---------- */
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.06);
+      color: rgb(203 213 225);
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background-color: #4361ee;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-heading {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .footer-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 2.5rem;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to right, #4361ee, #f72585);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgb(148 163 184);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link i {
+      font-size: 0.65rem;
+      color: #818cf8;
+      transition: transform 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    .footer-link:hover i {
+      transform: translateX(2px);
+    }
+
+    .footer-link-plain {
+      color: rgb(148 163 184);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link-plain:hover {
+      color: white;
+    }
+
+    /* ---------- Scroll reveal ---------- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: opacity, transform;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ---------- Header scrolled state ---------- */
+    #siteHeader {
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    #siteHeader.scrolled {
+      border-color: rgb(226 232 240);
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    .dark #siteHeader.scrolled {
+      border-color: rgb(30 41 59);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ---------- Back to top ---------- */
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    }
+
+    #backToTop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* ---------- Toasts ---------- */
+    .toast-container {
+      position: fixed;
+      top: 5rem;
+      right: 1.25rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+      max-width: 90vw;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-width: 260px;
+      max-width: 380px;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      background: white;
+      border: 1px solid rgb(226 232 240);
+      box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.25);
+      font-size: 0.875rem;
+      color: rgb(30 41 59);
+      animation: toastIn 0.28s ease forwards;
+    }
+
+    .dark .toast {
+      background: rgb(15 23 42);
+      border-color: rgb(30 41 59);
+      color: rgb(226 232 240);
+    }
+
+    .toast.toast--success {
+      border-color: rgb(134 239 172);
+    }
+
+    .toast.toast--error {
+      border-color: rgb(252 165 165);
+    }
+
+    .toast i {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .toast--success i {
+      color: rgb(22 163 74);
+    }
+
+    .toast--error i {
+      color: rgb(225 29 72);
+    }
+
+    .toast--info i {
+      color: #4361ee;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toast.is-leaving {
+      animation: toastOut 0.25s ease forwards;
+    }
+
+    @keyframes toastOut {
+      to {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .fade-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      #backToTop {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+    }
+  </style>
   <!-- Prevent theme flash -->
   <script>
     (function () {
@@ -1483,381 +1483,381 @@ body {
     /* ==========================================================================
    Nexus — Custom JavaScript
    ========================================================================== */
-(function () {
-  'use strict';
+    (function () {
+      'use strict';
 
-  /** Backend base URL. Empty string = same origin (recommended). */
-  const API_BASE = window.NEXUS_API_BASE || '';
+      /** Backend base URL. Empty string = same origin (recommended). */
+      const API_BASE = window.NEXUS_API_BASE || '';
 
-  const html = document.documentElement;
-  const STORAGE_KEY = 'nexus-theme';
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const html = document.documentElement;
+      const STORAGE_KEY = 'nexus-theme';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ------------------------------------------------------------------ */
-  /* 1. Theme                                                            */
-  /* ------------------------------------------------------------------ */
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  const osDark = window.matchMedia('(prefers-color-scheme: dark)');
+      /* ------------------------------------------------------------------ */
+      /* 1. Theme                                                            */
+      /* ------------------------------------------------------------------ */
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const osDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function applyTheme(theme, persist) {
-    const isDark = theme === 'dark';
-    html.classList.toggle('dark', isDark);
-    if (themeIcon) themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#4361ee');
-    if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) { }
-    }
-  }
-
-  applyTheme(html.classList.contains('dark') ? 'dark' : 'light', false);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      applyTheme(html.classList.contains('dark') ? 'light' : 'dark', true);
-    });
-  }
-
-  osDark.addEventListener('change', function (e) {
-    let stored = null;
-    try { stored = localStorage.getItem(STORAGE_KEY); } catch (_) { }
-    if (!stored) applyTheme(e.matches ? 'dark' : 'light', false);
-  });
-
-  /* ------------------------------------------------------------------ */
-  /* 2. Mobile menu                                                      */
-  /* ------------------------------------------------------------------ */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  function setMenu(open) {
-    if (!mobileMenu || !menuToggle) return;
-    mobileMenu.classList.toggle('hidden', !open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    const icon = menuToggle.querySelector('i');
-    if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-  }
-
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', function () {
-      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    document.addEventListener('click', function (e) {
-      if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
-      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setMenu(false);
-    });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) {
-      if (e.matches) setMenu(false);
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 3. Sticky header                                                    */
-  /* ------------------------------------------------------------------ */
-  const header = document.getElementById('siteHeader');
-  if (header) {
-    let ticking = false;
-    function updateHeader() {
-      header.classList.toggle('scrolled', window.scrollY > 12);
-      ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(updateHeader); ticking = true; }
-    }, { passive: true });
-    updateHeader();
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 4. Back to top                                                      */
-  /* ------------------------------------------------------------------ */
-  const backToTop = document.getElementById('backToTop');
-  if (backToTop) {
-    let ticking = false;
-    function updateBackToTop() {
-      backToTop.classList.toggle('is-visible', window.scrollY > 400);
-      ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(updateBackToTop); ticking = true; }
-    }, { passive: true });
-    updateBackToTop();
-
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 5. Scroll reveal                                                    */
-  /* ------------------------------------------------------------------ */
-  const faders = document.querySelectorAll('.fade-in');
-  if ('IntersectionObserver' in window && faders.length) {
-    const io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
+      function applyTheme(theme, persist) {
+        const isDark = theme === 'dark';
+        html.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
         }
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#4361ee');
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) { }
+        }
+      }
+
+      applyTheme(html.classList.contains('dark') ? 'dark' : 'light', false);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          applyTheme(html.classList.contains('dark') ? 'light' : 'dark', true);
+        });
+      }
+
+      osDark.addEventListener('change', function (e) {
+        let stored = null;
+        try { stored = localStorage.getItem(STORAGE_KEY); } catch (_) { }
+        if (!stored) applyTheme(e.matches ? 'dark' : 'light', false);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    faders.forEach(function (el) { io.observe(el); });
-  } else {
-    faders.forEach(function (el) { el.classList.add('visible'); });
-  }
 
-  /* ------------------------------------------------------------------ */
-  /* 6. Stat counters                                                    */
-  /* ------------------------------------------------------------------ */
-  const counters = document.querySelectorAll('.stat-number');
+      /* ------------------------------------------------------------------ */
+      /* 2. Mobile menu                                                      */
+      /* ------------------------------------------------------------------ */
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
 
-  function animateCounter(el) {
-    const target = parseInt(el.getAttribute('data-count'), 10);
-    if (Number.isNaN(target)) return;
-    if (reduceMotion) { el.textContent = String(target); return; }
-    const duration = 1800;
-    const start = performance.now();
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      el.textContent = String(Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
+      function setMenu(open) {
+        if (!mobileMenu || !menuToggle) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        const icon = menuToggle.querySelector('i');
+        if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      }
 
-  if ('IntersectionObserver' in window && counters.length) {
-    const io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { animateCounter(entry.target); obs.unobserve(entry.target); }
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('click', function (e) {
+          if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+          if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setMenu(false);
+        });
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) {
+          if (e.matches) setMenu(false);
+        });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 3. Sticky header                                                    */
+      /* ------------------------------------------------------------------ */
+      const header = document.getElementById('siteHeader');
+      if (header) {
+        let ticking = false;
+        function updateHeader() {
+          header.classList.toggle('scrolled', window.scrollY > 12);
+          ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { requestAnimationFrame(updateHeader); ticking = true; }
+        }, { passive: true });
+        updateHeader();
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 4. Back to top                                                      */
+      /* ------------------------------------------------------------------ */
+      const backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        let ticking = false;
+        function updateBackToTop() {
+          backToTop.classList.toggle('is-visible', window.scrollY > 400);
+          ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { requestAnimationFrame(updateBackToTop); ticking = true; }
+        }, { passive: true });
+        updateBackToTop();
+
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 5. Scroll reveal                                                    */
+      /* ------------------------------------------------------------------ */
+      const faders = document.querySelectorAll('.fade-in');
+      if ('IntersectionObserver' in window && faders.length) {
+        const io = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        faders.forEach(function (el) { io.observe(el); });
+      } else {
+        faders.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 6. Stat counters                                                    */
+      /* ------------------------------------------------------------------ */
+      const counters = document.querySelectorAll('.stat-number');
+
+      function animateCounter(el) {
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        if (Number.isNaN(target)) return;
+        if (reduceMotion) { el.textContent = String(target); return; }
+        const duration = 1800;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          el.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if ('IntersectionObserver' in window && counters.length) {
+        const io = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { animateCounter(entry.target); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(function (c) { io.observe(c); });
+      } else {
+        counters.forEach(function (c) { c.textContent = c.getAttribute('data-count') || '0'; });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 7. Smooth anchors                                                   */
+      /* ------------------------------------------------------------------ */
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+
+          const offset = (header ? header.offsetHeight : 0) + 12;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+          if (mobileMenu && !mobileMenu.classList.contains('hidden')) setMenu(false);
+          if (history.replaceState) history.replaceState(null, '', href);
+        });
       });
-    }, { threshold: 0.5 });
-    counters.forEach(function (c) { io.observe(c); });
-  } else {
-    counters.forEach(function (c) { c.textContent = c.getAttribute('data-count') || '0'; });
-  }
 
-  /* ------------------------------------------------------------------ */
-  /* 7. Smooth anchors                                                   */
-  /* ------------------------------------------------------------------ */
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      const href = link.getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.querySelector(href);
-      if (!target) return;
-      e.preventDefault();
+      /* ------------------------------------------------------------------ */
+      /* 8. Active nav link                                                  */
+      /* ------------------------------------------------------------------ */
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
 
-      const offset = (header ? header.offsetHeight : 0) + 12;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
-
-      if (mobileMenu && !mobileMenu.classList.contains('hidden')) setMenu(false);
-      if (history.replaceState) history.replaceState(null, '', href);
-    });
-  });
-
-  /* ------------------------------------------------------------------ */
-  /* 8. Active nav link                                                  */
-  /* ------------------------------------------------------------------ */
-  const navLinks = document.querySelectorAll('[data-nav-link]');
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
-
-  function updateActiveLink() {
-    if (!sections.length) return;
-    const offset = (header ? header.offsetHeight : 0) + 40;
-    const pos = window.scrollY + offset;
-    let currentId = '';
-    sections.forEach(function (sec) { if (sec.offsetTop <= pos) currentId = sec.id; });
-    navLinks.forEach(function (link) {
-      const isActive = link.getAttribute('href') === '#' + currentId;
-      link.classList.toggle('active', isActive);
-      if (isActive) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  if (sections.length && navLinks.length) {
-    let ticking = false;
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        requestAnimationFrame(function () { updateActiveLink(); ticking = false; });
-        ticking = true;
-      }
-    }, { passive: true });
-    updateActiveLink();
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 9. Toast system                                                     */
-  /* ------------------------------------------------------------------ */
-  const toastContainer = document.getElementById('toastContainer');
-
-  function showToast(message, type) {
-    if (!toastContainer) return;
-    type = type || 'info';
-
-    const iconMap = {
-      success: 'fa-solid fa-circle-check',
-      error: 'fa-solid fa-circle-exclamation',
-      info: 'fa-solid fa-circle-info'
-    };
-
-    const el = document.createElement('div');
-    el.className = 'toast toast--' + type;
-    el.innerHTML =
-      '<i class="' + (iconMap[type] || iconMap.info) + '" aria-hidden="true"></i>' +
-      '<span>' + message + '</span>';
-    toastContainer.appendChild(el);
-
-    setTimeout(function () {
-      el.classList.add('is-leaving');
-      el.addEventListener('animationend', function () { el.remove(); });
-    }, 4000);
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 10. Form helpers                                                    */
-  /* ------------------------------------------------------------------ */
-  async function postJSON(endpoint, payload) {
-    const res = await fetch(API_BASE + endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    let data = null;
-    try { data = await res.json(); } catch (_) { }
-    if (!res.ok) {
-      const msg = (data && data.message) || 'Request failed. Please try again.';
-      throw new Error(msg);
-    }
-    return data || { ok: true, message: 'Done.' };
-  }
-
-  function setStatus(el, text, tone) {
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'mt-4 min-h-[1.25rem] text-sm font-medium ' +
-      (tone === 'success'
-        ? 'text-emerald-600 dark:text-emerald-400'
-        : tone === 'error'
-          ? 'text-rose-600 dark:text-rose-400'
-          : 'text-slate-500 dark:text-slate-400');
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* 11. Contact form → POST /api/contact                                */
-  /* ------------------------------------------------------------------ */
-  const contactForm = document.getElementById('contactForm');
-  const contactStatus = document.getElementById('contactStatus');
-  const contactSubmit = document.getElementById('contactSubmit');
-
-  if (contactForm && contactSubmit) {
-    contactForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      const payload = {
-        name: (contactForm.name.value || '').trim(),
-        email: (contactForm.email.value || '').trim(),
-        subject: (contactForm.subject.value || '').trim(),
-        message: (contactForm.message.value || '').trim()
-      };
-
-      if (payload.name.length < 2) {
-        setStatus(contactStatus, 'Please enter your name.', 'error');
-        contactForm.name.focus();
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-        setStatus(contactStatus, 'Please enter a valid email address.', 'error');
-        contactForm.email.focus();
-        return;
-      }
-      if (payload.message.length < 10) {
-        setStatus(contactStatus, 'Message should be at least 10 characters.', 'error');
-        contactForm.message.focus();
-        return;
+      function updateActiveLink() {
+        if (!sections.length) return;
+        const offset = (header ? header.offsetHeight : 0) + 40;
+        const pos = window.scrollY + offset;
+        let currentId = '';
+        sections.forEach(function (sec) { if (sec.offsetTop <= pos) currentId = sec.id; });
+        navLinks.forEach(function (link) {
+          const isActive = link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
       }
 
-      contactSubmit.disabled = true;
-      contactSubmit.classList.add('is-loading');
-      setStatus(contactStatus, 'Sending…', 'info');
-
-      try {
-        const data = await postJSON('/api/contact', payload);
-        setStatus(contactStatus, data.message || 'Message sent.', 'success');
-        showToast(data.message || 'Message sent. We will be in touch.', 'success');
-        contactForm.reset();
-      } catch (err) {
-        setStatus(contactStatus, err.message || 'Could not send message.', 'error');
-        showToast(err.message || 'Could not send message.', 'error');
-      } finally {
-        contactSubmit.disabled = false;
-        contactSubmit.classList.remove('is-loading');
+      if (sections.length && navLinks.length) {
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            requestAnimationFrame(function () { updateActiveLink(); ticking = false; });
+            ticking = true;
+          }
+        }, { passive: true });
+        updateActiveLink();
       }
-    });
-  }
 
-  /* ------------------------------------------------------------------ */
-  /* 12. Newsletter form → POST /api/subscribe                           */
-  /* ------------------------------------------------------------------ */
-  const newsletterForm = document.getElementById('newsletterForm');
-  const newsletterStatus = document.getElementById('newsletterStatus');
-  const newsletterSubmit = document.getElementById('newsletterSubmit');
-  const newsletterEmail = document.getElementById('newsletterEmail');
+      /* ------------------------------------------------------------------ */
+      /* 9. Toast system                                                     */
+      /* ------------------------------------------------------------------ */
+      const toastContainer = document.getElementById('toastContainer');
 
-  if (newsletterForm && newsletterEmail && newsletterSubmit) {
-    newsletterForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
+      function showToast(message, type) {
+        if (!toastContainer) return;
+        type = type || 'info';
 
-      const email = (newsletterEmail.value || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        newsletterStatus.textContent = 'Please enter a valid email address.';
-        newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-rose-200';
-        newsletterEmail.setAttribute('aria-invalid', 'true');
-        newsletterEmail.focus();
-        return;
+        const iconMap = {
+          success: 'fa-solid fa-circle-check',
+          error: 'fa-solid fa-circle-exclamation',
+          info: 'fa-solid fa-circle-info'
+        };
+
+        const el = document.createElement('div');
+        el.className = 'toast toast--' + type;
+        el.innerHTML =
+          '<i class="' + (iconMap[type] || iconMap.info) + '" aria-hidden="true"></i>' +
+          '<span>' + message + '</span>';
+        toastContainer.appendChild(el);
+
+        setTimeout(function () {
+          el.classList.add('is-leaving');
+          el.addEventListener('animationend', function () { el.remove(); });
+        }, 4000);
       }
-      newsletterEmail.removeAttribute('aria-invalid');
 
-      newsletterSubmit.disabled = true;
-      newsletterSubmit.classList.add('is-loading');
-      newsletterSubmit.querySelector('.btn-label').textContent = 'Subscribing…';
-      newsletterStatus.textContent = '';
-      newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium';
-
-      try {
-        const data = await postJSON('/api/subscribe', { email: email });
-        newsletterStatus.textContent = data.message || 'Subscribed.';
-        newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-emerald-200';
-        showToast(data.message || 'You are subscribed.', 'success');
-        newsletterForm.reset();
-      } catch (err) {
-        newsletterStatus.textContent = err.message || 'Could not subscribe.';
-        newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-rose-200';
-        showToast(err.message || 'Could not subscribe.', 'error');
-      } finally {
-        newsletterSubmit.disabled = false;
-        newsletterSubmit.classList.remove('is-loading');
-        newsletterSubmit.querySelector('.btn-label').textContent = 'Subscribe';
+      /* ------------------------------------------------------------------ */
+      /* 10. Form helpers                                                    */
+      /* ------------------------------------------------------------------ */
+      async function postJSON(endpoint, payload) {
+        const res = await fetch(API_BASE + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        let data = null;
+        try { data = await res.json(); } catch (_) { }
+        if (!res.ok) {
+          const msg = (data && data.message) || 'Request failed. Please try again.';
+          throw new Error(msg);
+        }
+        return data || { ok: true, message: 'Done.' };
       }
-    });
-  }
 
-  /* ------------------------------------------------------------------ */
-  /* 13. Footer year                                                     */
-  /* ------------------------------------------------------------------ */
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-})();
+      function setStatus(el, text, tone) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'mt-4 min-h-[1.25rem] text-sm font-medium ' +
+          (tone === 'success'
+            ? 'text-emerald-600 dark:text-emerald-400'
+            : tone === 'error'
+              ? 'text-rose-600 dark:text-rose-400'
+              : 'text-slate-500 dark:text-slate-400');
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 11. Contact form → POST /api/contact                                */
+      /* ------------------------------------------------------------------ */
+      const contactForm = document.getElementById('contactForm');
+      const contactStatus = document.getElementById('contactStatus');
+      const contactSubmit = document.getElementById('contactSubmit');
+
+      if (contactForm && contactSubmit) {
+        contactForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+
+          const payload = {
+            name: (contactForm.name.value || '').trim(),
+            email: (contactForm.email.value || '').trim(),
+            subject: (contactForm.subject.value || '').trim(),
+            message: (contactForm.message.value || '').trim()
+          };
+
+          if (payload.name.length < 2) {
+            setStatus(contactStatus, 'Please enter your name.', 'error');
+            contactForm.name.focus();
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+            setStatus(contactStatus, 'Please enter a valid email address.', 'error');
+            contactForm.email.focus();
+            return;
+          }
+          if (payload.message.length < 10) {
+            setStatus(contactStatus, 'Message should be at least 10 characters.', 'error');
+            contactForm.message.focus();
+            return;
+          }
+
+          contactSubmit.disabled = true;
+          contactSubmit.classList.add('is-loading');
+          setStatus(contactStatus, 'Sending…', 'info');
+
+          try {
+            const data = await postJSON('/api/contact', payload);
+            setStatus(contactStatus, data.message || 'Message sent.', 'success');
+            showToast(data.message || 'Message sent. We will be in touch.', 'success');
+            contactForm.reset();
+          } catch (err) {
+            setStatus(contactStatus, err.message || 'Could not send message.', 'error');
+            showToast(err.message || 'Could not send message.', 'error');
+          } finally {
+            contactSubmit.disabled = false;
+            contactSubmit.classList.remove('is-loading');
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 12. Newsletter form → POST /api/subscribe                           */
+      /* ------------------------------------------------------------------ */
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterStatus = document.getElementById('newsletterStatus');
+      const newsletterSubmit = document.getElementById('newsletterSubmit');
+      const newsletterEmail = document.getElementById('newsletterEmail');
+
+      if (newsletterForm && newsletterEmail && newsletterSubmit) {
+        newsletterForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+
+          const email = (newsletterEmail.value || '').trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            newsletterStatus.textContent = 'Please enter a valid email address.';
+            newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-rose-200';
+            newsletterEmail.setAttribute('aria-invalid', 'true');
+            newsletterEmail.focus();
+            return;
+          }
+          newsletterEmail.removeAttribute('aria-invalid');
+
+          newsletterSubmit.disabled = true;
+          newsletterSubmit.classList.add('is-loading');
+          newsletterSubmit.querySelector('.btn-label').textContent = 'Subscribing…';
+          newsletterStatus.textContent = '';
+          newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium';
+
+          try {
+            const data = await postJSON('/api/subscribe', { email: email });
+            newsletterStatus.textContent = data.message || 'Subscribed.';
+            newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-emerald-200';
+            showToast(data.message || 'You are subscribed.', 'success');
+            newsletterForm.reset();
+          } catch (err) {
+            newsletterStatus.textContent = err.message || 'Could not subscribe.';
+            newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-rose-200';
+            showToast(err.message || 'Could not subscribe.', 'error');
+          } finally {
+            newsletterSubmit.disabled = false;
+            newsletterSubmit.classList.remove('is-loading');
+            newsletterSubmit.querySelector('.btn-label').textContent = 'Subscribe';
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* 13. Footer year                                                     */
+      /* ------------------------------------------------------------------ */
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
   </script>
 </body>
 
