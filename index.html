@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
+  <link rel="stylesheet" href="css/style.css">
   <!-- Prevent theme flash -->
   <script>
     (function () {
@@ -74,7 +74,7 @@
     };
   </script>
 
-  
+
 
   <noscript>
     <style>
@@ -180,7 +180,8 @@
           <span
             class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/90 backdrop-blur">
             <span class="relative flex h-2 w-2">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
             </span>
             Now booking Q1 projects
@@ -284,7 +285,8 @@
               <i class="fa-solid fa-users" aria-hidden="true"></i>
             </div>
             <p class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              <span class="stat-number" data-count="250">0</span><span class="text-brand-600 dark:text-brand-400">+</span>
+              <span class="stat-number" data-count="250">0</span><span
+                class="text-brand-600 dark:text-brand-400">+</span>
             </p>
             <p class="mt-1 text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">Happy clients</p>
           </div>
@@ -295,7 +297,8 @@
               <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
             </div>
             <p class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              <span class="stat-number" data-count="180">0</span><span class="text-brand-600 dark:text-brand-400">+</span>
+              <span class="stat-number" data-count="180">0</span><span
+                class="text-brand-600 dark:text-brand-400">+</span>
             </p>
             <p class="mt-1 text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">Projects shipped</p>
           </div>
@@ -333,8 +336,7 @@
         <p class="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
           Trusted by teams at
         </p>
-        <div
-          class="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-8 text-center sm:grid-cols-3 lg:grid-cols-6">
+        <div class="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-8 text-center sm:grid-cols-3 lg:grid-cols-6">
           <span
             class="text-lg font-bold tracking-tight text-slate-400 transition hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300">Northwind</span>
           <span
@@ -526,8 +528,7 @@
               <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 A rebuilt onboarding flow and dashboard that made activation effortless.
               </p>
-              <div
-                class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                 <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">+38% activation</span>
                 <a href="#contact" class="card-link">Details <i class="fa-solid fa-arrow-right"
                     aria-hidden="true"></i></a>
@@ -550,8 +551,7 @@
               <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Headless storefront with a checkout that converts on mobile as well as desktop.
               </p>
-              <div
-                class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                 <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">2.4× revenue</span>
                 <a href="#contact" class="card-link">Details <i class="fa-solid fa-arrow-right"
                     aria-hidden="true"></i></a>
@@ -574,8 +574,7 @@
               <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 A marketing site rebuilt for speed, clarity, and search visibility.
               </p>
-              <div
-                class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                 <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">61% faster load</span>
                 <a href="#contact" class="card-link">Details <i class="fa-solid fa-arrow-right"
                     aria-hidden="true"></i></a>
@@ -824,8 +823,7 @@
               <div class="mt-5">
                 <label for="contactMessage" class="form-label">Message</label>
                 <textarea id="contactMessage" name="message" rows="5" required minlength="10"
-                  class="form-input resize-y"
-                  placeholder="Tell us about your project, timeline, and goals…"></textarea>
+                  class="form-input resize-y" placeholder="Tell us about your project, timeline, and goals…"></textarea>
               </div>
 
               <div class="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -839,8 +837,8 @@
                 </button>
               </div>
 
-              <p id="contactStatus" role="status" aria-live="polite"
-                class="mt-4 min-h-[1.25rem] text-sm font-medium"></p>
+              <p id="contactStatus" role="status" aria-live="polite" class="mt-4 min-h-[1.25rem] text-sm font-medium">
+              </p>
             </form>
           </div>
 
@@ -869,8 +867,8 @@
             </button>
           </div>
 
-          <p id="newsletterStatus" role="status" aria-live="polite"
-            class="mt-3 min-h-[1.25rem] text-sm font-medium"></p>
+          <p id="newsletterStatus" role="status" aria-live="polite" class="mt-3 min-h-[1.25rem] text-sm font-medium">
+          </p>
           <p class="text-xs text-white/70">By subscribing, you agree to our Privacy Policy.</p>
         </form>
       </div>
@@ -930,8 +928,8 @@
         <nav aria-labelledby="footerServices">
           <h3 id="footerServices" class="footer-heading">Services</h3>
           <ul class="mt-6 space-y-3 text-sm">
-            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right"
-                  aria-hidden="true"></i> Web development</a></li>
+            <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Web
+                development</a></li>
             <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                 UI/UX design</a></li>
             <li><a href="#services" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
