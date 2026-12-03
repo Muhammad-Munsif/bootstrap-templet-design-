@@ -87,7 +87,6 @@
     }, { passive: true });
     updateHeader();
   }
-
   /* ------------------------------------------------------------------ */
   /* 4. Back to top                                                      */
   /* ------------------------------------------------------------------ */
@@ -107,7 +106,6 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
-
   /* ------------------------------------------------------------------ */
   /* 5. Scroll reveal                                                    */
   /* ------------------------------------------------------------------ */
@@ -126,17 +124,14 @@
   } else {
     faders.forEach(function (el) { el.classList.add('visible'); });
   }
-
   /* ------------------------------------------------------------------ */
   /* 6. Animated counters                                                */
   /* ------------------------------------------------------------------ */
   const counters = document.querySelectorAll('.stat-number');
-
   function animateCounter(el) {
     const target = parseInt(el.getAttribute('data-count'), 10);
     if (Number.isNaN(target)) return;
     if (reduceMotion) { el.textContent = String(target); return; }
-
     const duration = 1800;
     const start = performance.now();
 
@@ -148,7 +143,6 @@
     }
     requestAnimationFrame(tick);
   }
-
   if ('IntersectionObserver' in window && counters.length) {
     const counterObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
@@ -158,7 +152,6 @@
         }
       });
     }, { threshold: 0.5 });
-
     counters.forEach(function (c) { counterObserver.observe(c); });
   } else {
     counters.forEach(function (c) { c.textContent = c.getAttribute('data-count') || '0'; });
@@ -171,38 +164,29 @@
     link.addEventListener('click', function (e) {
       const href = link.getAttribute('href');
       if (!href || href === '#') return;
-
       const target = document.querySelector(href);
       if (!target) return;
-
       e.preventDefault();
-
       const offset = (header ? header.offsetHeight : 0) + 12;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
-
       if (mobileMenu && !mobileMenu.classList.contains('hidden')) setMenu(false);
       if (history.replaceState) history.replaceState(null, '', href);
     });
   });
-
   /* ------------------------------------------------------------------ */
   /* 8. Active navigation link                                           */
   /* ------------------------------------------------------------------ */
   const navLinks = document.querySelectorAll('[data-nav-link]');
   const sections = Array.from(document.querySelectorAll('main section[id]'));
-
   function updateActiveLink() {
     if (!sections.length) return;
-
     const offset = (header ? header.offsetHeight : 0) + 48;
     const pos = window.scrollY + offset;
     let currentId = '';
-
     sections.forEach(function (sec) {
       if (sec.offsetTop <= pos) currentId = sec.id;
     });
-
     navLinks.forEach(function (link) {
       const isActive = link.getAttribute('href') === '#' + currentId;
       link.classList.toggle('active', isActive);
@@ -210,7 +194,6 @@
       else link.removeAttribute('aria-current');
     });
   }
-
   if (sections.length && navLinks.length) {
     let ticking = false;
     window.addEventListener('scroll', function () {
@@ -221,7 +204,6 @@
     }, { passive: true });
     updateActiveLink();
   }
-
   /* ------------------------------------------------------------------ */
   /* 9. Toasts                                                           */
   /* ------------------------------------------------------------------ */
