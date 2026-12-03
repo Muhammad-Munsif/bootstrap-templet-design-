@@ -233,7 +233,6 @@
   function delay(ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
-
   async function sendForm(endpoint, payload) {
     if (!DEMO_MODE) {
       const res = await fetch(API_BASE + endpoint, {
@@ -241,16 +240,13 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       });
-
       let data = null;
       try { data = await res.json(); } catch (e) { }
-
       if (!res.ok) {
         throw new Error((data && data.message) || 'Something went wrong. Please try again.');
       }
       return data || { message: 'Done.' };
     }
-
     await delay(900);
     return {
       message: endpoint === '/api/subscribe'
@@ -258,7 +254,6 @@
         : 'Thanks! Your message has been sent — we will reply within one business day.'
     };
   }
-
   function setStatus(el, text, tone) {
     if (!el) return;
     el.textContent = text;
@@ -269,7 +264,6 @@
           ? 'text-rose-600 dark:text-rose-400'
           : 'text-slate-500 dark:text-slate-400');
   }
-
   /* ------------------------------------------------------------------ */
   /* 11. Contact form                                                    */
   /* ------------------------------------------------------------------ */
@@ -280,24 +274,19 @@
   const emailInput = document.getElementById('contactEmail');
   const subjectInput = document.getElementById('contactSubject');
   const messageInput = document.getElementById('contactMessage');
-
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
   if (contactForm && contactSubmit && nameInput && emailInput && messageInput) {
     contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-
-      const payload = {
+ const payload = {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
         subject: subjectInput ? subjectInput.value.trim() : '',
         message: messageInput.value.trim()
       };
-
       nameInput.removeAttribute('aria-invalid');
       emailInput.removeAttribute('aria-invalid');
       messageInput.removeAttribute('aria-invalid');
-
       if (payload.name.length < 2) {
         nameInput.setAttribute('aria-invalid', 'true');
         setStatus(contactStatus, 'Please enter your name.', 'error');
@@ -316,11 +305,9 @@
         messageInput.focus();
         return;
       }
-
       contactSubmit.disabled = true;
       contactSubmit.classList.add('is-loading');
       setStatus(contactStatus, 'Sending…', 'info');
-
       try {
         const data = await sendForm('/api/contact', payload);
         setStatus(contactStatus, data.message || 'Message sent.', 'success');
@@ -335,7 +322,6 @@
       }
     });
   }
-
   /* ------------------------------------------------------------------ */
   /* 12. Newsletter form                                                 */
   /* ------------------------------------------------------------------ */
