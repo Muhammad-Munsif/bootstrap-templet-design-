@@ -113,18 +113,15 @@
       border-color: rgba(255, 255, 255, .55);
       transform: translateY(-1px);
     }
-
     .btn-sm {
       padding: .55rem 1.1rem;
       font-size: .82rem;
     }
-
     /* Loading state */
     .btn.is-loading {
       pointer-events: none;
       opacity: .85;
     }
-
     .btn.is-loading .btn-label::after {
       content: "";
       display: inline-block;
@@ -137,13 +134,11 @@
       animation: spin .7s linear infinite;
       vertical-align: -.1em;
     }
-
     @keyframes spin {
       to {
         transform: rotate(360deg);
       }
     }
-
     /* ---------- Nav links ---------- */
     .nav-link {
       position: relative;
@@ -156,11 +151,9 @@
       color: #475569;
       transition: color .2s ease;
     }
-
     .dark .nav-link {
       color: #cbd5e1;
     }
-
     .nav-link::after {
       content: "";
       position: absolute;
@@ -175,23 +168,19 @@
       transform-origin: left;
       transition: opacity .25s ease, transform .25s ease;
     }
-
     .nav-link:hover,
     .nav-link.active {
       color: var(--brand);
     }
-
     .dark .nav-link:hover,
     .dark .nav-link.active {
       color: #818cf8;
     }
-
     .nav-link:hover::after,
     .nav-link.active::after {
       opacity: 1;
       transform: scaleX(1);
     }
-
     .mobile-link {
       display: block;
       border-radius: .75rem;
@@ -201,39 +190,32 @@
       color: #334155;
       transition: background-color .2s ease, color .2s ease;
     }
-
     .dark .mobile-link {
       color: #cbd5e1;
     }
-
     .mobile-link:hover,
     .mobile-link.active {
       background-color: #f1f5f9;
       color: var(--brand);
     }
-
     .dark .mobile-link:hover,
     .dark .mobile-link.active {
       background-color: #1e293b;
       color: #818cf8;
     }
-
     #mobileMenu:not(.hidden) {
       animation: menuIn .22s ease-out;
     }
-
     @keyframes menuIn {
       from {
         opacity: 0;
         transform: translateY(-8px);
       }
-
       to {
         opacity: 1;
         transform: none;
       }
     }
-
     /* ---------- Cards ---------- */
     .card {
       position: relative;
@@ -246,12 +228,10 @@
       background-color: #fff;
       transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
-
     .dark .card {
       border-color: #1e293b;
       background-color: #0f172a;
     }
-
     .card:hover {
       transform: translateY(-4px);
       border-color: #c7d2fe;
