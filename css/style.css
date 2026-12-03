@@ -6,23 +6,19 @@
       --brand-dark: #3548c4;
       --accent: #f72585;
     }
-
     html {
       -webkit-text-size-adjust: 100%;
     }
-
     body {
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       transition: background-color .3s ease, color .3s ease;
     }
-
     /* Accessible focus fallback (Tailwind utilities override where present) */
     :where(a, button, input, textarea, [tabindex]):focus-visible {
       outline: 2px solid var(--brand);
       outline-offset: 2px;
     }
-
     /* ---------- Hero background ---------- */
     .hero-bg {
       background-image:
@@ -30,7 +26,6 @@
         radial-gradient(45% 45% at 85% 15%, rgba(114, 9, 183, .38) 0%, transparent 70%),
         radial-gradient(45% 45% at 65% 100%, rgba(247, 37, 133, .22) 0%, transparent 70%);
     }
-
     .hero-grid {
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, .055) 1px, transparent 1px),
@@ -39,7 +34,6 @@
       -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
       mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
     }
-
     /* ---------- Eyebrow ---------- */
     .eyebrow {
       display: inline-flex;
@@ -55,12 +49,10 @@
       text-transform: uppercase;
       line-height: 1.4;
     }
-
     .dark .eyebrow {
       background-color: rgba(67, 97, 238, .15);
       color: #a5b4fc;
     }
-
     /* ---------- Section titles ---------- */
     .section-title {
       font-size: clamp(1.75rem, 4vw, 2.5rem);
@@ -69,11 +61,9 @@
       line-height: 1.15;
       color: #0f172a;
     }
-
     .dark .section-title {
       color: #fff;
     }
-
     /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex;
@@ -91,40 +81,33 @@
       transition: transform .2s ease, background-color .2s ease, border-color .2s ease,
         color .2s ease, box-shadow .2s ease;
     }
-
     .btn:active {
       transform: translateY(0) scale(.99);
     }
-
     .btn-primary {
       background-color: var(--brand);
       color: #fff;
       box-shadow: 0 8px 20px -8px rgba(67, 97, 238, .6);
     }
-
     .btn-primary:hover {
       background-color: var(--brand-dark);
       transform: translateY(-1px);
       box-shadow: 0 12px 24px -10px rgba(67, 97, 238, .7);
     }
-
     .btn-light {
       background-color: #fff;
       color: #1e293b;
       box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5);
     }
-
     .btn-light:hover {
       background-color: #f1f5f9;
       transform: translateY(-1px);
     }
-
     .btn-ghost {
       background-color: transparent;
       color: #fff;
       border-color: rgba(255, 255, 255, .28);
     }
-
     .btn-ghost:hover {
       background-color: rgba(255, 255, 255, .1);
       border-color: rgba(255, 255, 255, .55);
