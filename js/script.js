@@ -208,30 +208,25 @@
   /* 9. Toasts                                                           */
   /* ------------------------------------------------------------------ */
   const toastContainer = document.getElementById('toastContainer');
-
   function showToast(message, type) {
     if (!toastContainer) return;
     type = type || 'info';
-
     const iconMap = {
       success: 'fa-solid fa-circle-check',
       error: 'fa-solid fa-circle-exclamation',
       info: 'fa-solid fa-circle-info'
     };
-
     const el = document.createElement('div');
     el.className = 'toast toast--' + type;
     el.innerHTML =
       '<i class="' + (iconMap[type] || iconMap.info) + '" aria-hidden="true"></i>' +
       '<span>' + message + '</span>';
     toastContainer.appendChild(el);
-
     setTimeout(function () {
       el.classList.add('is-leaving');
       el.addEventListener('animationend', function () { el.remove(); });
     }, 4000);
   }
-
   /* ------------------------------------------------------------------ */
   /* 10. Submission helper                                               */
   /* ------------------------------------------------------------------ */
