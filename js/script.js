@@ -278,7 +278,7 @@
   if (contactForm && contactSubmit && nameInput && emailInput && messageInput) {
     contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
- const payload = {
+      const payload = {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
         subject: subjectInput ? subjectInput.value.trim() : '',
