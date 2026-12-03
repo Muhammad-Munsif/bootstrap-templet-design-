@@ -6,20 +6,16 @@
    ========================================================================== */
 (function () {
   'use strict';
-
   const DEMO_MODE = true;
   const API_BASE = window.NEXUS_API_BASE || '';
   const THEME_KEY = 'nexus-theme';
-
   const html = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* ------------------------------------------------------------------ */
   /* 1. Theme                                                            */
   /* ------------------------------------------------------------------ */
   const themeToggle = document.getElementById('themeToggle');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-
   function setTheme(isDark, persist) {
     html.classList.toggle('dark', isDark);
     if (themeToggle) {
@@ -31,15 +27,12 @@
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) { }
     }
   }
-
   setTheme(html.classList.contains('dark'), false);
-
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
       setTheme(!html.classList.contains('dark'), true);
     });
   }
-
   const osTheme = window.matchMedia('(prefers-color-scheme: dark)');
   if (osTheme.addEventListener) {
     osTheme.addEventListener('change', function (e) {
@@ -48,13 +41,11 @@
       if (!stored) setTheme(e.matches, false);
     });
   }
-
   /* ------------------------------------------------------------------ */
   /* 2. Mobile menu                                                      */
   /* ------------------------------------------------------------------ */
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
-
   function setMenu(open) {
     if (!menuToggle || !mobileMenu) return;
     mobileMenu.classList.toggle('hidden', !open);
@@ -63,21 +54,17 @@
     const icon = menuToggle.querySelector('i');
     if (icon) icon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
   }
-
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', function () {
       setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
-
     document.addEventListener('click', function (e) {
       if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
       if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
     });
-
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') setMenu(false);
     });
-
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
     if (desktopQuery.addEventListener) {
       desktopQuery.addEventListener('change', function (e) {
@@ -85,7 +72,6 @@
       });
     }
   }
-
   /* ------------------------------------------------------------------ */
   /* 3. Sticky header state                                              */
   /* ------------------------------------------------------------------ */
