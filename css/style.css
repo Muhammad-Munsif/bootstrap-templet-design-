@@ -237,12 +237,10 @@
       border-color: #c7d2fe;
       box-shadow: 0 20px 40px -24px rgba(15, 23, 42, .25);
     }
-
     .dark .card:hover {
       border-color: #334155;
       box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .6);
     }
-
     .card-icon {
       display: inline-flex;
       align-items: center;
@@ -255,18 +253,15 @@
       font-size: 1.15rem;
       transition: background-color .3s ease, color .3s ease, transform .3s ease;
     }
-
     .dark .card-icon {
       background-color: rgba(67, 97, 238, .12);
       color: #a5b4fc;
     }
-
     .card:hover .card-icon {
       background-color: var(--brand);
       color: #fff;
       transform: scale(1.05);
     }
-
     .card-title {
       margin-top: 1.25rem;
       font-size: 1.0625rem;
@@ -274,11 +269,9 @@
       letter-spacing: -.01em;
       color: #0f172a;
     }
-
     .dark .card-title {
       color: #fff;
     }
-
     .card-text {
       margin-top: .625rem;
       font-size: .925rem;
@@ -286,11 +279,9 @@
       color: #64748b;
       flex: 1;
     }
-
     .dark .card-text {
       color: #94a3b8;
     }
-
     .card-link {
       display: inline-flex;
       align-items: center;
@@ -300,27 +291,21 @@
       color: var(--brand);
       transition: color .2s ease;
     }
-
     .dark .card-link {
       color: #818cf8;
     }
-
     .card-link i {
       transition: transform .2s ease;
     }
-
     .card-link:hover {
       color: var(--brand-dark);
     }
-
     .dark .card-link:hover {
       color: #a5b4fc;
     }
-
     .card-link:hover i {
       transform: translateX(3px);
     }
-
     /* ---------- Forms ---------- */
     .form-label {
       display: block;
@@ -329,11 +314,9 @@
       font-weight: 600;
       color: #334155;
     }
-
     .dark .form-label {
       color: #cbd5e1;
     }
-
     .form-input {
       display: block;
       width: 100%;
@@ -345,33 +328,27 @@
       color: #0f172a;
       transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
     }
-
     .form-input::placeholder {
       color: #94a3b8;
     }
-
     .form-input:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 4px rgba(67, 97, 238, .12);
     }
-
     .form-input[aria-invalid="true"] {
       border-color: #f43f5e;
       box-shadow: 0 0 0 4px rgba(244, 63, 94, .1);
     }
-
     .dark .form-input {
       background-color: #0f172a;
       border-color: #1e293b;
       color: #e2e8f0;
     }
-
     .dark .form-input:focus {
       border-color: #818cf8;
       box-shadow: 0 0 0 4px rgba(129, 140, 248, .18);
     }
-
     /* ---------- Footer ---------- */
     .social-btn {
       display: inline-flex;
@@ -384,13 +361,11 @@
       color: #cbd5e1;
       transition: transform .25s ease, background-color .25s ease, color .25s ease;
     }
-
     .social-btn:hover {
       background-color: var(--brand);
       color: #fff;
       transform: translateY(-3px);
     }
-
     .footer-heading {
       position: relative;
       display: inline-block;
@@ -399,7 +374,6 @@
       font-weight: 600;
       color: #fff;
     }
-
     .footer-heading::after {
       content: "";
       position: absolute;
@@ -410,7 +384,6 @@
       border-radius: 2px;
       background: linear-gradient(to right, var(--brand), var(--accent));
     }
-
     .footer-link {
       display: inline-flex;
       align-items: center;
@@ -418,7 +391,6 @@
       color: #94a3b8;
       transition: color .2s ease;
     }
-
     .footer-link i {
       font-size: .6rem;
       color: #818cf8;
