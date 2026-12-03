@@ -329,13 +329,10 @@
   const newsletterStatus = document.getElementById('newsletterStatus');
   const newsletterSubmit = document.getElementById('newsletterSubmit');
   const newsletterEmail = document.getElementById('newsletterEmail');
-
   if (newsletterForm && newsletterEmail && newsletterSubmit) {
     newsletterForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-
       const email = newsletterEmail.value.trim();
-
       if (!EMAIL_RE.test(email)) {
         newsletterStatus.textContent = 'Please enter a valid email address.';
         newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium text-rose-200';
@@ -344,15 +341,12 @@
         return;
       }
       newsletterEmail.removeAttribute('aria-invalid');
-
       const label = newsletterSubmit.querySelector('.btn-label');
-
       newsletterSubmit.disabled = true;
       newsletterSubmit.classList.add('is-loading');
       if (label) label.textContent = 'Subscribing…';
       newsletterStatus.textContent = '';
       newsletterStatus.className = 'mt-3 min-h-[1.25rem] text-sm font-medium';
-
       try {
         const data = await sendForm('/api/subscribe', { email: email });
         newsletterStatus.textContent = data.message || 'Subscribed.';
@@ -370,11 +364,9 @@
       }
     });
   }
-
   /* ------------------------------------------------------------------ */
   /* 13. Footer year                                                     */
   /* ------------------------------------------------------------------ */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
 })();
